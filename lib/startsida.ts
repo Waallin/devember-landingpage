@@ -56,6 +56,21 @@ export type Section = {
   points: string[];
 };
 
+/* Frågor att fundera på. En per område, i samma ordning som sektionerna under. */
+export const reflect = {
+  id: "tank-efter",
+  question: "Kan du svara ja på alla fem?",
+  questions: [
+    { text: "Förstår en ny besökare direkt vad du säljer?", accent: "direkt" },
+    { text: "Vet du hur många som nästan köper?", accent: "nästan" },
+    { text: "Ber du om mejladressen i rätt läge?", accent: "rätt läge" },
+    { text: "Är du stolt när du skickar länken till din hemsida?", accent: "stolt" },
+    { text: "Är det lika enkelt att köpa i mobilen?", accent: "lika enkelt" },
+  ],
+  closing: "Ett enda nej är värt",
+  closingText: "ett samtal.",
+};
+
 export const sections: Section[] = [
   {
     id: "saljpsykologi",
