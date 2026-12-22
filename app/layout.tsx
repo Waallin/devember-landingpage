@@ -9,17 +9,20 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  preload: false,
   subsets: ["latin"],
 });
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
+  preload: false,
   subsets: ["latin"],
   axes: ["opsz"],
 });
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
+  preload: false,
   subsets: ["latin"],
   weight: "400",
 });
