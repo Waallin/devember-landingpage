@@ -17,6 +17,7 @@ import {
   mail,
   notes,
   process,
+  reflect,
   sections,
   type Section,
 } from "@/lib/startsida";
@@ -95,6 +96,29 @@ function QuestionSection({ section, index }: { section: Section; index: number }
           {index === 1 ? <Note n={7}>{notes.visual}</Note> : null}
         </div>
         {Visual ? <Visual /> : null}
+      </div>
+    </section>
+  );
+}
+
+// En stilla tankeställare mellan hjälten och sektionerna. Ska inte ta plats.
+function ReflectSection() {
+  return (
+    <section className="sp-reflect" id={reflect.id} aria-labelledby={`${reflect.id}-q`}>
+      <div className="dv-container sp-reflect__grid">
+        <h2 id={`${reflect.id}-q`}>{reflect.question}</h2>
+        <div>
+          <ul>
+            {reflect.questions.map((question) => (
+              <li key={question.text}>
+                <Accent text={question.text} word={question.accent} />
+              </li>
+            ))}
+          </ul>
+          <p>
+            {reflect.closing} <a href="#kontakt">{reflect.closingText}</a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -208,6 +232,7 @@ export function Startsida() {
         </section>
 
         <div className="sp-qlist">
+          <ReflectSection />
           {sections.map((section, index) => (
             <QuestionSection key={section.id} section={section} index={index + 1} />
           ))}
