@@ -21,14 +21,14 @@ export const CONTACT_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(mail
 export const meta = {
   title: "Devember – byggt för att sälja",
   description:
-    "Behöver du en hemsida, en app eller hjälp att förstå varför din produkt inte säljer? Webb, appar, säljpsykologi, growth, onboarding och mejlautomation.",
+    "Har du en idé som ska byggas, en hemsida som inte säljer eller kunder som inte kommer tillbaka? Webb, appar, säljpsykologi, growth, onboarding och mejlautomation.",
 };
 
 export const hero = {
   question: "Byggt för att sälja.",
   questionLead: "Byggt för",
   questionMain: "att sälja.",
-  answer: "Behöver du en hemsida, en app eller hjälp att förstå varför din produkt inte säljer?",
+  answer: "Har du en idé som ska byggas, en hemsida som inte säljer eller kunder som inte kommer tillbaka?",
   cta: "Hör av dig",
   secondary: "Så hjälper jag dig",
   name: "Viktor Wallin",
