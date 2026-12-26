@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
-import profilePicture from "@/assets/devember/profilepicture.png";
+import profilePicture from "@/assets/devember/portratt.png";
 import insynskollenIcon from "@/assets/insynskollen/icon.png";
 import kudooIcon from "@/assets/kudoo/icon.png";
 import { projects } from "@/lib/content";
@@ -9,19 +9,18 @@ import {
   EMAIL,
   LINKEDIN,
   apps,
+  appsLabel,
   background,
   contact,
   firstStep,
   footer,
   hero,
   mail,
-  notes,
   process,
   reflect,
   sections,
   type Section,
 } from "@/lib/startsida";
-import { Explain, Note } from "./Explain";
 import { InView } from "./InView";
 import { LiveList } from "./LiveList";
 import { StartHeader } from "./StartHeader";
@@ -55,22 +54,25 @@ function Arrow() {
 // Bevisen: egna appar som går att ladda ner.
 function Apps() {
   return (
-    <ul className="sp-apps">
-      {apps.map((app, index) => (
-        <li key={app.name}>
-          <a className="sp-app" href={appLinks[index]} target="_blank" rel="noreferrer">
-            <Image className="sp-app__icon" src={appIcons[index]} alt="" width={56} height={56} />
-            <span className="sp-app__text">
-              <span className="sp-app__name" translate="no">
-                {app.name}
+    <div>
+      <p className="sp-apps__label" id="egna-appar">{appsLabel}</p>
+      <ul className="sp-apps" aria-labelledby="egna-appar">
+        {apps.map((app, index) => (
+          <li key={app.name}>
+            <a className="sp-app" href={appLinks[index]} target="_blank" rel="noreferrer">
+              <Image className="sp-app__icon" src={appIcons[index]} alt="" width={56} height={56} />
+              <span className="sp-app__text">
+                <span className="sp-app__name" translate="no">
+                  {app.name}
+                </span>
+                <span className="sp-app__desc">{app.text}</span>
               </span>
-              <span className="sp-app__desc">{app.text}</span>
-            </span>
-            <Arrow />
-          </a>
-        </li>
-      ))}
-    </ul>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -85,15 +87,14 @@ function QuestionSection({ section, index }: { section: Section; index: number }
     >
       <div className="dv-container sp-q__grid">
         <div className="sp-q__copy">
-          <p className="sp-label">{section.label}</p>
-          {index === 1 ? <Note n={6} pos="up">{notes.sections}</Note> : null}
           <h2 className="sp-q__question" id={`${section.id}-q`}>
             <Accent text={section.question} word={section.accent} />
           </h2>
           <p className="sp-q__text">{section.answer}</p>
-          <LiveList className="sp-points" items={section.points} />
+          <p className="sp-example">
+            <span>{section.exampleLabel ?? "Till exempel"}</span> {section.example}
+          </p>
           {section.id === "appar" ? <Apps /> : null}
-          {index === 1 ? <Note n={7}>{notes.visual}</Note> : null}
         </div>
         {Visual ? <Visual /> : null}
       </div>
@@ -130,11 +131,13 @@ function StepsSection({ section }: { section: typeof process }) {
     <section className="sp-q sp-q--flip" id={section.id} aria-labelledby={`${section.id}-q`}>
       <div className="dv-container sp-q__grid">
         <div className="sp-q__copy">
-          <p className="sp-label">{section.label}</p>
           <h2 className="sp-q__question" id={`${section.id}-q`}>
             <Accent text={section.question} word={section.accent} />
           </h2>
           <p className="sp-q__text">{section.answer}</p>
+          <p className="sp-example">
+            <span>{section.exampleLabel}</span> {section.example}
+          </p>
           <LiveList
             ordered
             className="sp-steps"
@@ -160,12 +163,11 @@ export function Startsida() {
         Hoppa till innehållet
       </a>
       <StartHeader />
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="sp-hero" id="innehall">
           <div className="sp-hero__bg" aria-hidden="true" />
           <div className="dv-container sp-hero__grid">
             <div className="sp-hero__copy">
-              <Note n={1} pos="side">{notes.question}</Note>
               <h1 className="sp-hero__question" aria-label={hero.question}>
                 <span className="sp-hero__lead" aria-hidden="true">
                 {hero.questionLead.split(" ").map((word, i) => (
@@ -176,13 +178,12 @@ export function Startsida() {
                 </span>
                 <span className="sp-hero__main" aria-hidden="true">
                 {hero.questionMain.split(" ").map((word, i, arr) => (
-                  <span className={`sp-word${i === arr.length - 1 ? " sp-accent" : ""}`} key={`questionMain-${i}`} style={{ "--w": i + 2 } as CSSProperties}>
+                  <span className={`sp-word${i === arr.length - 1 ? " sp-accent" : ""}`} key={`questionMain-${i}`} style={{ "--w": i + 3 } as CSSProperties}>
                     {word}{" "}
                   </span>
                 ))}
                 </span>
               </h1>
-              <Note n={2} pos="side">{notes.accent}</Note>
               <p className="sp-hero__answer sp-rise" style={{ "--w": 5 } as CSSProperties}>
                 {hero.answer}
               </p>
@@ -194,7 +195,6 @@ export function Startsida() {
                   {hero.secondary} <Arrow />
                 </a>
               </div>
-              <Note n={3}>{notes.cta}</Note>
             </div>
             <figure className="sp-hero__photo sp-rise" style={{ "--w": 4 } as CSSProperties}>
               <div className="sp-hero__frame">
@@ -209,26 +209,18 @@ export function Startsida() {
               <figcaption>
                 <span className="sp-hero__name">{hero.name}</span>
                 <span className="sp-hero__role">{hero.role}</span>
-                <Note n={4}>{notes.photo}</Note>
               </figcaption>
             </figure>
           </div>
-          <div className="dv-container sp-hero__notes">
-            <Note n={5}>{notes.tools}</Note>
-          </div>
-          <div className="dv-container sp-hero__tools sp-rise" style={{ "--w": 8 } as CSSProperties}>
-            <p className="sp-hero__tools-label">{hero.skillsLabel}</p>
+          <nav className="dv-container sp-hero__tools sp-rise" aria-label={hero.skillsLabel} style={{ "--w": 8 } as CSSProperties}>
             <ul>
               {hero.skills.map((skill) => (
                 <li key={skill.label}>
-                  <a href={skill.href}>
-                    {skill.outcome} <span>{skill.label}</span>
-                  </a>
+                  <a href={skill.href}>{skill.label}</a>
                 </li>
               ))}
             </ul>
-            <Explain label={hero.explain} labelOn={hero.explainOn} />
-          </div>
+          </nav>
         </section>
 
         <div className="sp-qlist">
@@ -242,22 +234,13 @@ export function Startsida() {
         <section className="sp-section sp-bg sp-band" id="bakgrund" aria-labelledby="bakgrund-title">
           <div className="dv-container sp-bg__grid">
             <div className="sp-bg__head">
-              <p className="sp-label">{background.label}</p>
               <h2 className="sp-q__question" id="bakgrund-title">
                 <Accent text={background.title} word={background.accent} />
               </h2>
               <p className="sp-q__text">{background.text}</p>
-              <div className="sp-tools">
-                <p className="sp-label">{background.toolsLabel}</p>
-                <ul>
-                  {background.tools.map((tool) => (
-                    <li key={tool} translate="no">
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <Note n={8}>{notes.background}</Note>
+              <p className="sp-example">
+                <span>{background.exampleLabel}</span> {background.example}
+              </p>
             </div>
             <Timeline steps={background.steps} />
           </div>
@@ -270,7 +253,7 @@ export function Startsida() {
             <div className="sp-contact">
               <div className="sp-contact__copy">
                 <h2 className="sp-contact__question" id="kontakt-title">
-                  {contact.question}
+                  <Accent text={contact.question} word={contact.accent} />
                 </h2>
                 <p className="sp-contact__text">{contact.text}</p>
                 <div className="sp-actions">
@@ -281,7 +264,6 @@ export function Startsida() {
                     {contact.linkedin} <Arrow />
                   </a>
                 </div>
-                <Note n={9}>{notes.contact}</Note>
               </div>
               <a className="sp-mail" href={CONTACT_MAILTO} aria-label={`Mejla ${EMAIL}`}>
                 <InView className="sp-mail__sheet">
@@ -307,7 +289,11 @@ export function Startsida() {
       </main>
       <footer className="dv-footer">
         <div className="dv-container dv-footer__inner">
-          <span>{footer.left}</span>
+          <p className="sp-legal">
+            {footer.company.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </p>
           <span>{footer.right}</span>
         </div>
       </footer>

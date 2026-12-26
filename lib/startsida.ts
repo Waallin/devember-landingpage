@@ -9,8 +9,9 @@ export const mail = {
   subject: "Hej från devember.se",
   greeting: "Hej Viktor!",
   lines: [
-    { text: "Jag vill sälja", gap: "produkt, tjänst eller idé" },
-    { text: "Det svåraste just nu är", gap: "vad som tar stopp" },
+    { text: "Jag fastnade på frågan om", gap: "till exempel varukorgen" },
+    { text: "Vår hemsida är", gap: "adress" },
+    { text: "Du når mig på", gap: "telefonnummer" },
   ],
 };
 
@@ -19,107 +20,108 @@ const mailBody = [mail.greeting, ...mail.lines.map((line) => `${line.text} [${li
 export const CONTACT_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mailBody)}`;
 
 export const meta = {
-  title: "Devember – byggt för att sälja",
+  title: "Viktor Wallin – konvertering, hemsidor och appar | Devember",
   description:
-    "Har du en idé som ska byggas, en hemsida som inte säljer eller kunder som inte kommer tillbaka? Webb, appar, säljpsykologi, growth, onboarding och mejlautomation.",
+    "Jag hjälper företag att förstå sina kunder och sälja mer. Jag hittar vad som stoppar köpet och bygger det som behövs: hemsida, app eller mejl.",
+  image: "https://devember.se/delning.png",
+  imageAlt: "Varför blir inte fler besökare kunder? Viktor Wallin, sälj, konvertering och utveckling.",
 };
 
 export const hero = {
-  question: "Byggt för att sälja.",
-  questionLead: "Byggt för",
-  questionMain: "att sälja.",
-  answer: "Har du en idé som ska byggas, en hemsida som inte säljer eller kunder som inte kommer tillbaka?",
-  cta: "Hör av dig",
+  question: "Varför blir inte fler besökare kunder?",
+  questionLead: "Varför blir inte",
+  questionMain: "fler besökare kunder?",
+  answer: "Jag hjälper företag att sälja mer utan att gissa. Jag mäter var kunderna tvekar, tar reda på varför och testar fram det som säljer bättre.",
+  cta: "Ta ett samtal",
   secondary: "Så hjälper jag dig",
   name: "Viktor Wallin",
   role: "Devember AB",
-  skillsLabel: "Jag hjälper dig att få",
-  explain: "Se hur sidan säljer",
-  explainOn: "Dölj anteckningarna",
+  skillsLabel: "Det här kan jag",
   skills: [
-    { outcome: "Fler som köper", label: "Säljpsykologi", href: "#saljpsykologi" },
-    { outcome: "Färre som försvinner", label: "Growth", href: "#growth" },
-    { outcome: "Kunder som återkommer", label: "Onboarding och mejl", href: "#onboarding" },
-    { outcome: "En hemsida som säljer", label: "Webb", href: "#webb" },
-    { outcome: "En app som blir av", label: "Appar", href: "#appar" },
+    { label: "Konvertering", href: "#growth" },
+    { label: "Säljpsykologi", href: "#saljpsykologi" },
+    { label: "Hemsidor", href: "#webb" },
+    { label: "Mejl", href: "#onboarding" },
+    { label: "Appar", href: "#appar" },
   ],
 };
 
 export type Section = {
   id: string;
-  label: string;
-  /** Kortare namn i menyn */
-  nav?: string;
   question: string;
   accent?: string;
   answer: string;
-  points: string[];
+  /** Ett vardagligt exempel som alla förstår */
+  example: string;
+  /** Raden ovanför exemplet. Utan den står det "Till exempel". */
+  exampleLabel?: string;
 };
 
-/* Frågor att fundera på. En per område, i samma ordning som sektionerna under. */
+/* Frågor om det egna företaget som få kan svara på direkt. Avslutningen gör det okej att inte kunna. */
 export const reflect = {
   id: "tank-efter",
-  question: "Kan du svara ja på alla fem?",
+  question: "Hur bra koll har du egentligen?",
   questions: [
-    { text: "Förstår en ny besökare direkt vad du säljer?", accent: "direkt" },
-    { text: "Vet du hur många som nästan köper?", accent: "nästan" },
-    { text: "Ber du om mejladressen i rätt läge?", accent: "rätt läge" },
-    { text: "Är du stolt när du skickar länken till din hemsida?", accent: "stolt" },
-    { text: "Är det lika enkelt att köpa i mobilen?", accent: "lika enkelt" },
+    { text: "Hur många lade något i varukorgen i går, men köpte aldrig?", accent: "Hur många" },
+    { text: "Fick du fler eller färre kunder efter senaste ändringen på hemsidan?", accent: "fler eller färre" },
+    { text: "Vilken annons gav dig senaste kunden?", accent: "Vilken" },
+    { text: "Hur många av dina kunder har köpt mer än en gång?", accent: "mer än en gång" },
+    { text: "Vad kostar det dig att få en ny kund?", accent: "kostar" },
   ],
-  closing: "Ett enda nej är värt",
-  closingText: "ett samtal.",
+  closing: "Få kan svara på alla.",
+  closingText: "Vi tar det i ett samtal.",
 };
 
 export const sections: Section[] = [
   {
-    id: "saljpsykologi",
-    label: "Säljpsykologi",
-    question: "Varför tvekar kunden precis innan köpet?",
-    accent: "tvekar",
-    answer:
-      "Folk köper inte det bästa. De köper det som känns tryggast. Jag hittar tvivlet och tar bort det.",
-    points: ["Löftet förstås direkt", "Beviset kommer i tid", "Priset känns självklart", "Nästa steg är givet"],
-  },
-  {
     id: "growth",
-    label: "Growth och konvertering",
-    nav: "Growth",
     question: "Vart tar dina besökare vägen?",
     accent: "besökare",
     answer:
-      "Trafik kostar. Att tappa den kostar mer. Jag mäter varje steg och lagar det som läcker.",
-    points: ["Siffrorna går att lita på", "Annonserna når rätt folk", "Sidan leder vidare", "Inget steg i onödan"],
+      "De flesta lämnar utan att köpa. Jag mäter var de försvinner, så att du vet vad som ska göras om först.",
+    exampleLabel: "Känner du igen det här?",
+    example: "Många besökare, men få som köper eller hör av sig? Lämnar de flesta just på mobilen? Där har vi en ledtråd.",
   },
   {
-    id: "onboarding",
-    label: "Onboarding och mejlautomation",
-    nav: "Onboarding",
-    question: "Kommer dina kunder tillbaka?",
-    accent: "tillbaka?",
+    id: "saljpsykologi",
+    question: "Varför tvekar kunden precis innan köpet?",
+    accent: "tvekar",
     answer:
-      "Första köpet är dyrast. Vinsten kommer med nästa. Jag bygger välkomnandet och mejlen som tar kunden dit.",
-    points: ["Värdet syns första minuten", "Mejlen skickar sig själva", "Tajmingen följer kunden", "Tysta kunder väcks igen"],
+      "Ofta är det en enda sak som inte känns rätt. Kunden säger inget, utan lämnar sidan. Jag hittar vad det är och rättar till det.",
+    exampleLabel: "Tänk dig en vanlig butik",
+    example: "Om en kund vände i kassan hade du sett det, och frågat varför. På din hemsida händer det utan att du märker det.",
   },
   {
     id: "webb",
-    label: "Webb",
     question: "Gör din hemsida dig rättvisa?",
     accent: "hemsida",
+    // Tio sekunder: Nielsen Norman Group 2011, nngroup.com/articles/how-long-do-users-stay-on-web-pages
     answer:
-      "Kunden dömer dig på din hemsida. Jag bygger en som är lika bra som du.",
-    points: ["Snabb från första klicket", "Synlig när kunder söker", "Tydlig hela vägen till köp", "Enkel att hålla levande"],
+      "De första tio sekunderna avgör ofta om besökaren stannar. Jag bygger sidan så att det viktigaste kommer först.",
+    exampleLabel: "Var står dina omdömen?",
+    example: "Längst ner? Då lämnar många sidan innan de ser att andra är nöjda.",
+  },
+  {
+    id: "onboarding",
+    question: "Kommer dina kunder tillbaka?",
+    accent: "tillbaka?",
+    answer:
+      "Du har redan betalat för att hitta dina kunder. Mejlen får dem att komma tillbaka, utan att du betalar igen.",
+    exampleLabel: "Tänk på din senaste kund",
+    example: "Först kom ett kvitto. Vad hände sedan? Om svaret är ”ingenting” kan mejlen sköta det åt dig.",
   },
   {
     id: "appar",
-    label: "Appar",
     question: "Har du en appidé som aldrig blir av?",
     accent: "appidé",
     answer:
-      "Idén är den lätta delen. Jag tar den hela vägen ut, som jag gjort med mina egna.",
-    points: ["Både iPhone och Android", "Redo att ta betalt", "Allt mäts från dag ett", "Lanseringen sköter jag"],
+      "Börja mindre än du tror. Jag bygger en första version som riktiga användare får testa, innan du satsar på resten.",
+    exampleLabel: "Var ligger idén just nu?",
+    example: "Kvar i telefonens anteckningar? Där får du aldrig veta om någon vill ha den.",
   },
 ];
+
+export const appsLabel = "Egna projekt, från första idé till färdig app";
 
 export const apps = [
   { name: "Kudoo", text: "Gå ner i vikt utan att räkna kalorier." },
@@ -128,46 +130,46 @@ export const apps = [
 
 export const process = {
   id: "sa-jobbar-jag",
-  label: "Så jobbar jag",
   question: "Hur vet vi att det fungerar?",
   accent: "fungerar?",
   answer:
-    "Vi låter kunderna svara. Jag är utvecklare och bygger med AI, så en första version är snabbt på plats.",
+    "Vi låter kunderna avgöra. Hälften ser den gamla versionen, hälften den nya. Den som säljer bäst får vara kvar.",
+  exampleLabel: "Hur valde ni senast?",
+  example: "Den som lät säkrast fick rätt? Kunderna kanske hade valt något annat.",
   steps: [
-    { title: "Bygg", text: "Det viktigaste först." },
-    { title: "Testa", text: "Två versioner, riktiga besökare." },
+    { title: "Bygg", text: "Med AI är en första version snabbt på plats." },
+    { title: "Testa", text: "Riktiga besökare, inte vår magkänsla. Har du få frågar vi dem direkt." },
     { title: "Behåll det som säljer", text: "Sedan testar vi nästa sak." },
   ],
-  closing: "AI ger farten. Jag står för koden.",
+  closing: "AI ger farten. Jag är utvecklare och står för koden.",
 };
 
 export const background = {
-  label: "Bakgrund",
   title: "Varför just jag?",
   accent: "jag?",
-  text: "De flesta kan koda eller sälja. Jag är utbildad i båda, och har byggt appar sedan 2022.",
-  toolsLabel: "Verktyg",
-  tools: ["Mixpanel", "PostHog", "Customer.io", "RevenueCat", "TikTok\u00a0Ads", "Figma", "React\u00a0Native", "Next.js"],
+  text: "Oftast behövs två personer: en som förstår kunden och en som kan bygga. Jag är utbildad i båda, och har byggt appar sedan 2022.",
+  exampleLabel: "Känns det bekant?",
+  example: "Den ena vet vad som borde ändras. Den andra har inte tid. Så blir det aldrig gjort.",
   steps: [
     {
       when: "Utbildning",
       title: "Frontendutvecklare",
-      text: "React, TypeScript och tydliga gränssnitt.",
+      text: "Hemsidor som är lätta att använda.",
     },
     {
       when: "Sedan 2022",
       title: "Apputveckling",
-      text: "React\u00a0Native och Expo, från skiss till butik.",
+      text: "Från skiss till App\u00a0Store.",
     },
     {
       when: "Utbildning",
       title: "Growth marketer",
-      text: "Målgrupper, kanaler och mätning.",
+      text: "Så att rätt personer hittar dig.",
     },
     {
       when: "I dag",
       title: "Kundresor och onboarding",
-      text: "Där koden och säljet möts.",
+      text: "Så att de köper, och kommer tillbaka.",
     },
   ],
 };
@@ -175,39 +177,29 @@ export const background = {
 /* Samtalet är gratis, analysen är ett betalt uppdrag. Pris tas i samtalet, aldrig här. */
 export const firstStep = {
   id: "forsta-steget",
-  label: "Första steget",
   question: "Hur börjar vi?",
   accent: "börjar vi?",
-  answer: "Vi börjar med ett samtal. Det kostar inget, och du binder dig inte till något.",
+  answer: "Med ett samtal. Du berättar var det tar stopp, och jag säger om jag kan göra något åt det. Det kostar inget.",
+  exampleLabel: "Vet du inte vad du ska säga?",
+  example: "”Vi borde sälja mer” räcker. Resten frågar jag om.",
   steps: [
-    { title: "Samtalet", text: "Vi ser om det finns något jag kan göra för dig. Annars säger jag det." },
-    { title: "Analysen", text: "Första uppdraget. Du får en rapport om vad som bromsar köpet, och hur det kan bli bättre." },
-    { title: "Förbättringen", text: "Du väljer vad vi gör först. Rapporten är din oavsett." },
+    { title: "Samtalet", text: "Kan jag inte hjälpa dig, så säger jag det." },
+    { title: "Analysen", text: "Det första du betalar för. Du får en rapport om vad som stoppar köpen, och vad du bör göra först." },
+    { title: "Förbättringen", text: "Jag bygger den, eller så gör någon annan det. Rapporten är din." },
   ],
   closing: "Har du bara en idé? Då börjar vi med en plan.",
 };
 
 export const contact = {
-  question: "Ska vi prata?",
-  text: "Skriv några rader om vad du säljer, eller vill bygga. Jag svarar själv.",
+  question: "Vilken fråga fastnade du på?",
+  accent: "fastnade",
+  text: "Mejla den till mig, så bokar vi ett samtal. Det kostar inget. Har du en idé i stället? Berätta om den.",
   cta: "Mejla mig",
   linkedin: "LinkedIn",
 };
 
+/* Bolagsnamn, org.nr och säte måste synas (ABL 28 kap. 5 §). Orten är sätet. */
 export const footer = {
-  left: "Devember AB · Sverige",
+  company: ["Devember AB", "Org.nr\u00a0559537-3274", "Gävle"],
   right: "© 2026",
-};
-
-/* "Se hur sidan säljer": anteckningar som visar varför sidan ser ut som den gör */
-export const notes = {
-  question: "Fyra ord först. Du ska förstå vad du får innan du hinner scrolla.",
-  accent: "Ett enda ord i färg: det som allt på sidan handlar om.",
-  cta: "Ett mål på hela sidan: att du hör av dig. Den orange knappen leder alltid dit.",
-  photo: "Ett ansikte bygger förtroende snabbare än en logga.",
-  tools: "Först vad du får, sedan vad det heter. Tryck på det du behöver, så hamnar du rätt.",
-  sections: "Sektionerna börjar med din fråga, inte med vad jag gör.",
-  visual: "Rörelsen visar vad som händer i stället för att påstå det.",
-  background: "Vem jag är kommer efter vad du får. Först nyttan, sedan meritlistan.",
-  contact: "Mejlet är redan påbörjat. Ju mindre du behöver skriva, desto lättare att skicka.",
 };

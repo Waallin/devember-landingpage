@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 
-// Punkterna (eller stegen) styr illustrationen bredvid. Komponenten sätter bara attribut på sektionen, CSS gör resten:
+// Stegen styr illustrationen bredvid. Komponenten sätter bara attribut på sektionen, CSS gör resten:
 //   data-play  "live" medan pekaren är i listan, annars "rest" (illustrationens slutläge)
 //   data-at    punkten man pekar på
 //   data-done  alla punkter man har pekat på sedan man kom in i listan
