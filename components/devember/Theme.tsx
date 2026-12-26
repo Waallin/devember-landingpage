@@ -35,7 +35,7 @@ export function ThemeToggle() {
   };
 
   return (
-    <button className="dv-iconbtn sp-theme" type="button" aria-label="Byt mellan ljust och mörkt tema" onClick={toggle}>
+    <button className="sp-theme" type="button" aria-label="Byt mellan ljust och mörkt tema" onClick={toggle}>
       <svg className="dv-icon dv-icon--sm sp-theme__sun" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />

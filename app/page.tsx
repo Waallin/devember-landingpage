@@ -8,7 +8,15 @@ import "./startsida.css";
 export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
-  openGraph: { title: meta.title, description: meta.description, locale: "sv_SE", type: "website" },
+  openGraph: {
+    title: meta.title,
+    description: meta.description,
+    url: "https://devember.se/",
+    locale: "sv_SE",
+    type: "website",
+    images: [{ url: meta.image, width: 1200, height: 630, alt: meta.imageAlt }],
+  },
+  twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [meta.image] },
 };
 
 export const viewport: Viewport = { themeColor: "#191918" };
