@@ -1,6 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
-import profilePicture from "@/assets/devember/portratt.png";
+import profilePicture from "@/assets/devember/portratt.jpg";
 import insynskollenIcon from "@/assets/insynskollen/icon.png";
 import kudooIcon from "@/assets/kudoo/icon.png";
 import { projects } from "@/lib/content";
