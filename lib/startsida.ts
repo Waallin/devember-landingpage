@@ -20,7 +20,7 @@ const mailBody = [mail.greeting, ...mail.lines.map((line) => `${line.text} [${li
 export const CONTACT_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mailBody)}`;
 
 export const meta = {
-  title: "Viktor Wallin – konvertering, hemsidor och appar | Devember",
+  title: "Devember – konvertering, hemsidor och appar",
   description:
     "Jag hjälper företag att förstå sina kunder och sälja mer. Jag hittar vad som stoppar köpet och bygger det som behövs: hemsida, app eller mejl.",
   image: "https://devember.se/delning.png",
