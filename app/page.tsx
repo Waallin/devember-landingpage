@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Matning } from "@/components/devember/Matning";
+import { HeadlineTestScript } from "@/components/devember/Rubriktest";
 import { Startsida } from "@/components/devember/Startsida";
 import { ThemeScript } from "@/components/devember/Theme";
 import { meta } from "@/lib/startsida";
@@ -25,7 +27,9 @@ export default function Home() {
   return (
     <div className="dl-root sp-root" lang="sv" suppressHydrationWarning>
       <ThemeScript />
+      <HeadlineTestScript />
       <Startsida />
+      <Matning />
     </div>
   );
 }

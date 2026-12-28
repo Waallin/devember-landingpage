@@ -38,6 +38,7 @@ jobs:
         env:
           NEXT_PUBLIC_MIXPANEL_TOKEN: 43faf3ab0e5205b70fae39d230cada48
           NEXT_PUBLIC_TIKTOK_PIXEL_ID: DBFF6PJC77U4PGELB3A0
+          NEXT_PUBLIC_POSTHOG_KEY: phc_qbiKEFM7gENyY6HjwqtyVgHZipKhAz8dvGrtxocncbbb
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

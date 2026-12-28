@@ -21,6 +21,7 @@ import {
   sections,
   type Section,
 } from "@/lib/startsida";
+import { headlineTest } from "@/lib/matning";
 import { InView } from "./InView";
 import { LiveList } from "./LiveList";
 import { StartHeader } from "./StartHeader";
@@ -156,6 +157,29 @@ function StepsSection({ section }: { section: typeof process }) {
   );
 }
 
+function Headline({ text, className }: { text: Pick<typeof hero, "question" | "questionLead" | "questionMain">; className?: string }) {
+  const lead = text.questionLead.split(" ");
+  const main = text.questionMain.split(" ");
+  return (
+    <h1 className={className ? `sp-hero__question ${className}` : "sp-hero__question"} aria-label={text.question}>
+      <span className="sp-hero__lead" aria-hidden="true">
+        {lead.map((word, i) => (
+          <span className="sp-word" key={i} style={{ "--w": i } as CSSProperties}>
+            {word}{" "}
+          </span>
+        ))}
+      </span>
+      <span className="sp-hero__main" aria-hidden="true">
+        {main.map((word, i) => (
+          <span className={`sp-word${i === main.length - 1 ? " sp-accent" : ""}`} key={i} style={{ "--w": i + lead.length } as CSSProperties}>
+            {word}{" "}
+          </span>
+        ))}
+      </span>
+    </h1>
+  );
+}
+
 export function Startsida() {
   return (
     <div className="dv-base">
@@ -168,22 +192,8 @@ export function Startsida() {
           <div className="sp-hero__bg" aria-hidden="true" />
           <div className="dv-container sp-hero__grid">
             <div className="sp-hero__copy">
-              <h1 className="sp-hero__question" aria-label={hero.question}>
-                <span className="sp-hero__lead" aria-hidden="true">
-                {hero.questionLead.split(" ").map((word, i) => (
-                  <span className="sp-word" key={`questionLead-${i}`} style={{ "--w": i + 0 } as CSSProperties}>
-                    {word}{" "}
-                  </span>
-                ))}
-                </span>
-                <span className="sp-hero__main" aria-hidden="true">
-                {hero.questionMain.split(" ").map((word, i, arr) => (
-                  <span className={`sp-word${i === arr.length - 1 ? " sp-accent" : ""}`} key={`questionMain-${i}`} style={{ "--w": i + 3 } as CSSProperties}>
-                    {word}{" "}
-                  </span>
-                ))}
-                </span>
-              </h1>
+              <Headline text={hero} className={headlineTest.b ? "sp-hero__question--a" : undefined} />
+              {headlineTest.b && <Headline text={headlineTest.b} className="sp-hero__question--b" />}
               <p className="sp-hero__answer sp-rise" style={{ "--w": 5 } as CSSProperties}>
                 {hero.answer}
               </p>
@@ -265,7 +275,7 @@ export function Startsida() {
                   </a>
                 </div>
               </div>
-              <a className="sp-mail" href={CONTACT_MAILTO} aria-label={`Mejla ${EMAIL}`}>
+              <a className="sp-mail" data-namn="Mejlrutan" href={CONTACT_MAILTO} aria-label={`Mejla ${EMAIL}`}>
                 <InView className="sp-mail__sheet">
                   <span className="sp-mail__row">
                     <span>Till</span> {EMAIL}
